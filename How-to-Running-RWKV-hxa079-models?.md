@@ -79,7 +79,7 @@ curl http://127.0.0.1:9000/loadmodel -X POST -H "Content-Type: application/json"
 ```
 
 **Important Notes about model_strategy:**
-- Only `int8` and `nf4` strategies work with this setup
+- Only `int8` and `nf4`, `attn_int8_ffn_int4` strategies work with this setup
 - `int8` uses a custom Gemv kernel and runs faster with small batch sizes
 - Choose based on your performance needs
 
