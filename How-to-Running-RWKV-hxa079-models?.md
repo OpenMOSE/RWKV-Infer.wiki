@@ -58,7 +58,7 @@ Place the downloaded model in an appropriate directory (typically a `models/` fo
 ### Step 5: Start the RWKV-Infer Server
 Launch the server by running:
 ```bash
-python rwkv_server_fla_fastapi.py
+python rwkv_server_fla_fastapi.py --max_ctxlen 4096
 ```
 
 ### Step 6: Load the Model
