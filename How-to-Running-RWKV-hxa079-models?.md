@@ -6,7 +6,7 @@ This guide will walk you through setting up and running RWKV-Reka-3.1-Flash usin
 
 ### Minimum Hardware Needed:
 - **CPU Memory (RAM):** 32GB or more
-- **GPU Memory (VRAM):** 16GB or more
+- **GPU Memory (VRAM):** 24GB or more (some case works with 16GB)
 
 ### Tested and Confirmed Working GPUs:
 **NVIDIA GPUs:**
@@ -15,7 +15,6 @@ This guide will walk you through setting up and running RWKV-Reka-3.1-Flash usin
 - GeForce RTX 4090 (24GB)
 
 **AMD GPUs:**
-- Radeon RX7800XT (16GB)
 - Radeon Pro W7900 (48GB)
 - Instinct MI100
 - Instinct MI300
@@ -81,6 +80,7 @@ curl http://127.0.0.1:9000/loadmodel -X POST -H "Content-Type: application/json"
 **Important Notes about model_strategy:**
 - Only `int8` and `nf4`, `attn_int8_ffn_int4` strategies work with this setup
 - `int8` uses a custom Gemv kernel and runs faster with small batch sizes
+- in rocm, need some code change in hqq gemlite. so please use int8.
 - Choose based on your performance needs
 
 If successful, you'll see:
